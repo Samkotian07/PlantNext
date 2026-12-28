@@ -1,0 +1,23 @@
+const {chromium}=require('playwright-core')
+;(async()=>{
+const browser=await chromium.launch({channel:'chrome',args:['--enable-unsafe-swiftshader']})
+try{
+const p=await browser.newPage({viewport:{width:1360,height:900}})
+p.on('pageerror',e=>console.log(e.message))
+p.on('console',m=>{if(m.type()==='error')console.log(m.text().slice(0,160))})
+await p.goto('http://localhost:5173/',{waitUntil:'networkidle'})
+await p.waitForSelector('.loader',{state:'hidden'})
+await p.waitForTimeout(1700)
+await p.screenshot({path:'screen.png'})
+await p.setViewportSize({width:390,height:844})
+await p.waitForTimeout(800)
+await p.screenshot({path:'mobile.png'})
+await p.locator('.lang button').last().click()
+console.log(await p.locator('h1').innerText(),await p.evaluate(()=>document.body.scrollWidth))
+await p.locator('.lang button').first().click()
+await p.locator('.roles button').last().click()
+for (const [key,value] of Object.entries({name:'PlantNext UI TEST',district:'Test',contact:'ui-check@example.invalid'}))await p.fill('[name='+key+']',value)
+await p.locator('form .primary').click()
+console.log(await p.locator('[role=status],[role=alert]').innerText({timeout:5000}))
+}finally{await browser.close()}
+})()
