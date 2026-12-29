@@ -1,9 +1,9 @@
 import { DatabaseSync } from "node:sqlite";
 import { mkdirSync } from "node:fs";
 
-export function attachWaitlist(server) {
+export function attachContact(server) {
   let save;
-  server.middlewares.use("/api/waitlist", async (req, res) => {
+  server.middlewares.use("/api/contact", async (req, res) => {
     const end = (status) => {
       res.writeHead(status);
       res.end();
@@ -18,14 +18,16 @@ export function attachWaitlist(server) {
       req.setEncoding("utf8");
       for await (const chunk of req) {
         body += chunk;
-        if (body.length > 4096) return end(413);
+        if (body.length > 12000) return end(413);
       }
-      const { name, contact, district, role } = JSON.parse(body);
+      const { name, contact, organization, role, notes } = JSON.parse(body);
       if (
-        ![name, contact, district].every(
+        ![name, contact, organization].every(
           (v) => typeof v === "string" && v.trim() && v.length <= 150,
         ) ||
-        !["farmer", "provider", "partner"].includes(role) ||
+        typeof notes !== "string" ||
+        notes.length > 1500 ||
+        !["investor", "trader", "grower"].includes(role) ||
         !/^(?:[^\s@]+@[^\s@]+\.[^\s@]+|\+?\d{8,15})$/.test(contact)
       )
         return end(400);
@@ -33,14 +35,14 @@ export function attachWaitlist(server) {
         mkdirSync("../private-data", { recursive: true });
         const db = new DatabaseSync("../private-data/plantnext.sqlite");
         db.exec(
-          "CREATE TABLE IF NOT EXISTS waitlist(name TEXT,contact TEXT,district TEXT,role TEXT,created TEXT DEFAULT CURRENT_TIMESTAMP, UNIQUE(contact,role))",
+          "CREATE TABLE IF NOT EXISTS inquiries(name TEXT,contact TEXT,organization TEXT,role TEXT,notes TEXT,created TEXT DEFAULT CURRENT_TIMESTAMP)",
         );
         save = db.prepare(
-          "INSERT OR IGNORE INTO waitlist(name,contact,district,role) VALUES(?,?,?,?)",
+          "INSERT INTO inquiries(name,contact,organization,role,notes) VALUES(?,?,?,?,?)",
         );
         server.httpServer?.once("close", () => db.close());
       }
-      save.run(name, contact, district, role);
+      save.run(name, contact, organization, role, notes);
       end(204);
     } catch (error) {
       end(error instanceof SyntaxError ? 400 : 500);

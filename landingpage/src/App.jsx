@@ -1,35 +1,21 @@
-import { lazy, Suspense, useState } from "react";
-import {
-  ArrowRight,
-  Map,
-  Menu,
-  X,
-  PhoneOff,
-  Tractor,
-  PanelsTopLeft,
-  Users,
-  Wheat,
-  Drone,
-  Droplets,
-  Truck,
-  Mouse,
-  ChevronDown,
-} from "lucide-react";
+import { useState } from "react";
+import { ArrowRight, Map, Menu, X, Mouse, ChevronDown } from "lucide-react";
 import logo from "./assets/PlantNext Agricultural Tech Logo.png";
 import { translations } from "./translations";
-import WaitlistSection from "./WaitlistSection";
+import ContactSection from "./ContactSection";
 import "@fontsource-variable/manrope";
 import "./index.css";
 
-const FarmTile3D = lazy(() => import("./FarmTile3D"));
-const ids = ["problem", "services", "roadmap", "waitlist"];
+import FarmStage from "./FarmStage";
+import { Traction, Platform, Intelligence } from "./Platform";
+const ids = ["traction", "platform", "intelligence", "contact"];
 const Logo = () => (
   <a href="#home">
     <img className="logo" src={logo} alt="PlantNext" />
   </a>
 );
 
-function Navbar({ t, lang, switchTo }) {
+function Navbar({ t, lang, switchTo, requestDeck }) {
   const [open, toggle] = useState(false);
   return (
     <header>
@@ -54,14 +40,18 @@ function Navbar({ t, lang, switchTo }) {
               </button>
             ))}
           </div>
-          <a className="btn primary access" href="#waitlist">
-            {t.early}
+          <a
+            className="btn primary access"
+            href="#contact"
+            onClick={requestDeck}
+          >
+            {t.deck}
             <ArrowRight />
           </a>
           <button
             className="lg:hidden"
             aria-expanded={open}
-            aria-label="Menu"
+            aria-label={t.menu}
             onClick={() => toggle(!open)}
           >
             {open ? <X /> : <Menu />}
@@ -72,7 +62,7 @@ function Navbar({ t, lang, switchTo }) {
   );
 }
 
-function Hero({ t }) {
+function Hero({ t, requestDeck }) {
   return (
     <section className="hero relative overflow-hidden">
       <svg
@@ -104,23 +94,19 @@ function Hero({ t }) {
           </h1>
           <p>{t.intro}</p>
           <div className="actions flex flex-wrap gap-3">
-            <a className="btn primary" href="#waitlist">
-              {t.join}
+            <a className="btn primary" href="#contact" onClick={requestDeck}>
+              {t.deck}
               <ArrowRight />
             </a>
-            <a className="btn secondary" href="#roadmap">
+            <a className="btn secondary" href="#platform">
               <Map />
               {t.explore}
             </a>
           </div>
         </div>
-        <div className="stage">
-          <Suspense fallback={<div className="loader">{t.loading}</div>}>
-            <FarmTile3D t={t} />
-          </Suspense>
-        </div>
+        <FarmStage t={t} />
       </div>
-      <a className="scroll" href="#problem" aria-label={t.problem}>
+      <a className="scroll" href="#traction" aria-label={t.nav[0]}>
         <Mouse size={23} />
         <ChevronDown size={15} />
       </a>
@@ -128,68 +114,6 @@ function Hero({ t }) {
   );
 }
 
-function ProblemGrid({ t }) {
-  return (
-    <section className="wrap blocksection" id="problem">
-      <small>{t.problem}</small>
-      <h2>
-        {t.gap[0]}
-        <br />
-        <span>{t.gap[1]}</span>
-      </h2>
-      <div className="cards">
-        {t.issues.map(([title, body], i) => {
-          const Icon = [PhoneOff, Tractor, PanelsTopLeft][i];
-          return (
-            <article key={i}>
-              <Icon />
-              <h3>{title}</h3>
-              <p>{body}</p>
-            </article>
-          );
-        })}
-      </div>
-    </section>
-  );
-}
-function ServicesList({ t }) {
-  return (
-    <section id="services">
-      <div className="wrap blocksection">
-        <small>{t.nav[1]}</small>
-        <h2>{t.connect}</h2>
-        <div className="cards">
-          {t.services.map((label, i) => {
-            const Icon = [Users, Tractor, Wheat, Drone, Droplets, Truck][i];
-            return (
-              <article key={i} className="flex gap-4 items-center">
-                <Icon />
-                {label}
-              </article>
-            );
-          })}
-        </div>
-      </div>
-    </section>
-  );
-}
-function Roadmap({ t }) {
-  return (
-    <section id="roadmap" className="wrap blocksection">
-      <small>{t.nav[2]}</small>
-      <h2>{t.rollout}</h2>
-      <div className="cards">
-        {t.phases.map(([label, title, body], i) => (
-          <div key={i} className="phase">
-            <b>{label}</b>
-            <h3>{title}</h3>
-            {body && <p>{body}</p>}
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-}
 function Footer() {
   return (
     <footer className="wrap flex items-center justify-between flex-wrap gap-4">
@@ -201,9 +125,12 @@ function Footer() {
 export default function App() {
   const [lang, set] = useState("en");
   const t = translations[lang];
+  const [role, setRole] = useState(0);
+  const requestDeck = () => setRole(0);
   return (
     <div id="home">
       <Navbar
+        requestDeck={requestDeck}
         t={t}
         lang={lang}
         switchTo={(l) => {
@@ -212,11 +139,11 @@ export default function App() {
         }}
       />
       <main>
-        <Hero t={t} />
-        <ProblemGrid t={t} />
-        <ServicesList t={t} />
-        <Roadmap t={t} />
-        <WaitlistSection t={t} />
+        <Hero requestDeck={requestDeck} t={t} />
+        <Traction t={t} />
+        <Platform t={t} />
+        <Intelligence t={t} />
+        <ContactSection role={role} setRole={setRole} t={t} />
       </main>
       <Footer />
     </div>

@@ -2,13 +2,12 @@ import { useState } from "react";
 import { ArrowRight, CircleCheck } from "lucide-react";
 import emblem from "./assets/Glossy Tech-Agriculture P Emblem.png";
 
-export default function WaitlistSection({ t }) {
-  const [role, setRole] = useState(0);
+export default function ContactSection({ t, role, setRole }) {
   const [state, setState] = useState("");
   async function submit(e) {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.currentTarget));
-    data.role = ["farmer", "provider", "partner"][role];
+    data.role = ["investor", "trader", "grower"][role];
     data.contact = data.contact.trim();
     if (!data.contact.includes("@"))
       data.contact = data.contact.replace(/[ ()-]/g, "");
@@ -16,7 +15,7 @@ export default function WaitlistSection({ t }) {
       return setState("invalid");
     setState("saving");
     try {
-      const res = await fetch("/api/waitlist", {
+      const res = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data),
@@ -29,7 +28,7 @@ export default function WaitlistSection({ t }) {
   return (
     <section
       className="wrap panel relative overflow-hidden text-center"
-      id="waitlist"
+      id="contact"
     >
       <img
         src={emblem}
@@ -44,7 +43,7 @@ export default function WaitlistSection({ t }) {
           </div>
         ) : (
           <>
-            <h2>{t.join}</h2>
+            <h2>{t.contact}</h2>
             <form onSubmit={submit}>
               <fieldset disabled={state === "saving"}>
                 <div className="roles flex justify-center flex-wrap gap-1">
@@ -66,19 +65,26 @@ export default function WaitlistSection({ t }) {
                       required
                       pattern=".*\S.*"
                       maxLength={150}
-                      name={["name", "contact", "district"][i]}
+                      name={["name", "organization", "contact"][i]}
                       placeholder={f}
                       aria-label={f}
                     />
                   ))}
                 </div>
+                <textarea
+                  name="notes"
+                  aria-label={t.notes}
+                  placeholder={t.notes}
+                  maxLength={1500}
+                  rows={3}
+                />{" "}
                 {["invalid", "error"].includes(state) && (
                   <p role="alert" className="mt-4">
                     {t[state]}
                   </p>
                 )}
                 <button className="btn primary mt-7">
-                  {t.join}
+                  {state === "saving" ? t.saving : role === 0 ? t.deck : t.send}
                   <ArrowRight />
                 </button>
               </fieldset>
