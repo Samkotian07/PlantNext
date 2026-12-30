@@ -18,7 +18,6 @@ export const translations = {
     playFarm: "Play farm animation",
     retryFarm: "Retry farm animation",
     metrics: ["Total Users", "Farmers", "Traders", "Laborers"],
-    caption: "New members across Karnataka join in English and Kannada.",
     market: "Farmer–Trader A1 Marketplace",
     source:
       "Traders source A1-grade produce directly from farmers. Each batch carries its quality grade and farm of origin, giving buyers a clear record and helping farmers get paid faster.",
@@ -26,12 +25,14 @@ export const translations = {
     connect: "Platform Services",
     services: [
       "A1 Produce Sourcing",
+      "Verified Traders & Buyers",
       "Skilled Farm Labor",
-      "Tractors & Tillage Equipment",
-      "Harvesters & Threshers",
+      "Rental Farming Equipment",
       "Sprayers & Drone Services",
-      "Irrigation & Pump Technicians",
-      "Local Agri-Transport",
+      "Fertilizers delivery",
+      "Agrometric Consulting",
+      "Land for lease & sales",
+      "AI Crop Health & Yield Monitoring",
     ],
     intelligence: "Intelligence & Advisory",
     advice: [
@@ -78,7 +79,6 @@ export const translations = {
     playFarm: "ಕೃಷಿ ಅನಿಮೇಷನ್ ಪ್ರಾರಂಭಿಸಿ",
     retryFarm: "ಕೃಷಿ ಅನಿಮೇಷನ್ ಮತ್ತೆ ಪ್ರಯತ್ನಿಸಿ",
     metrics: ["ಒಟ್ಟು ಬಳಕೆದಾರರು", "ರೈತರು", "ವ್ಯಾಪಾರಿಗಳು", "ಕಾರ್ಮಿಕರು"],
-    caption: "ಕರ್ನಾಟಕದಾದ್ಯಂತ ಕನ್ನಡ ಮತ್ತು ಇಂಗ್ಲಿಷ್‌ನಲ್ಲಿ ಹೊಸ ಸದಸ್ಯರ ನೋಂದಣಿ ನಡೆಯುತ್ತಿದೆ.",
     market: "ರೈತ–ವ್ಯಾಪಾರಿ ಎ1 ಮಾರುಕಟ್ಟೆ",
     source:
       "ವ್ಯಾಪಾರಿಗಳು ರೈತರಿಂದ ನೇರವಾಗಿ ಎ1 ದರ್ಜೆಯ ಉತ್ಪನ್ನಗಳನ್ನು ಖರೀದಿಸುತ್ತಾರೆ. ಪ್ರತಿ ಲಾಟ್‌ನ ಗುಣಮಟ್ಟ ಮತ್ತು ಮೂಲ ಹೊಲದ ದಾಖಲೆ ಖರೀದಿದಾರರಿಗೆ ಸ್ಪಷ್ಟ ಮಾಹಿತಿ ನೀಡುತ್ತದೆ ಮತ್ತು ರೈತರಿಗೆ ಬೇಗ ಹಣ ಸಿಗಲು ನೆರವಾಗುತ್ತದೆ.",
@@ -86,12 +86,14 @@ export const translations = {
     connect: "ವೇದಿಕೆಯ ಸೇವೆಗಳು",
     services: [
       "ಎ1 ದರ್ಜೆಯ ಉತ್ಪನ್ನ ಖರೀದಿ",
+      "ಪರಿಶೀಲಿತ ವ್ಯಾಪಾರಿಗಳು ಮತ್ತು ಖರೀದಿದಾರರು",
       "ನುರಿತ ಕೃಷಿ ಕಾರ್ಮಿಕರು",
-      "ಟ್ರ್ಯಾಕ್ಟರ್ ಮತ್ತು ಉಳುಮೆ ಯಂತ್ರಗಳು",
-      "ಕೊಯ್ಲು ಮತ್ತು ಒಕ್ಕಣೆ ಯಂತ್ರಗಳು",
+      "ಬಾಡಿಗೆಗೆ ಕೃಷಿ ಯಂತ್ರೋಪಕರಣಗಳು",
       "ಸಿಂಪಡಣೆ ಮತ್ತು ಡ್ರೋನ್ ಸೇವೆಗಳು",
-      "ನೀರಾವರಿ ಮತ್ತು ಪಂಪ್ ತಂತ್ರಜ್ಞರು",
-      "ಸ್ಥಳೀಯ ಕೃಷಿ ಸಾರಿಗೆ",
+      "ರಸಗೊಬ್ಬರ ವಿತರಣೆ",
+      "ಕೃಷಿ ದತ್ತಾಂಶ ಆಧಾರಿತ ಸಲಹೆ",
+      "ಕೃಷಿ ಭೂಮಿ ಗುತ್ತಿಗೆ ಮತ್ತು ಮಾರಾಟ",
+      "ಎಐ ಮೂಲಕ ಬೆಳೆ ಆರೋಗ್ಯ ಮತ್ತು ಇಳುವರಿ ಮೇಲ್ವಿಚಾರಣೆ",
     ],
     intelligence: "ಕೃಷಿ ವಿಶ್ಲೇಷಣೆ ಮತ್ತು ಸಲಹೆ",
     advice: [

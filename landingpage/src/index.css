@@ -474,7 +474,7 @@ h1 span:nth-child(3) {
   color: #398a10;
 }
 #traction {
-  padding: 40px 0 28px;
+  padding: 40px 0;
   text-align: center;
   background: var(--green);
   color: white;
@@ -493,13 +493,6 @@ h1 span:nth-child(3) {
 }
 #traction span {
   color: #a8df0b;
-}
-#traction p {
-  color: #e1efda;
-  font-weight: 500;
-  font-size: 14px;
-  width: 90%;
-  margin: 24px auto 0;
 }
 #platform {
   border-bottom: 1px solid var(--line);

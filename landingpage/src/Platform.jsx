@@ -4,12 +4,14 @@ import {
   ScanLine,
   Wallet,
   Apple,
+  UserCheck,
   Users,
   Tractor,
-  Wheat,
   Drone,
-  Droplets,
   Truck,
+  ChartNoAxesCombined,
+  LandPlot,
+  ScanEye,
   Leaf,
   Scan,
 } from "lucide-react";
@@ -51,7 +53,6 @@ export function Traction({ t }) {
           </div>
         ))}
       </div>
-      <p>{t.caption}</p>
     </section>
   );
 }
@@ -78,7 +79,17 @@ export function Platform({ t }) {
       <h3>{t.connect}</h3>
       <ul className="services">
         <Items
-          icons={[Apple, Users, Tractor, Wheat, Drone, Droplets, Truck]}
+          icons={[
+            Apple,
+            UserCheck,
+            Users,
+            Tractor,
+            Drone,
+            Truck,
+            ChartNoAxesCombined,
+            LandPlot,
+            ScanEye,
+          ]}
           labels={t.services}
         />
       </ul>
