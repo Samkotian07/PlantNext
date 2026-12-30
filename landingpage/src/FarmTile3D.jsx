@@ -4,10 +4,12 @@ import { useProgress } from "@react-three/drei";
 import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/addons/libs/meshopt_decoder.module.js";
 import { Suspense, useRef, useState, useEffect } from "react";
-function Farm({ ready, report }) {
+function Farm({ ready, report, attempt }) {
   const { scene } = useLoader(
     GLTFLoader,
-    "/models/farm-tile.glb",
+    attempt
+      ? `/models/farm-tile.glb?retry=${attempt}`
+      : "/models/farm-tile.glb",
     (loader) => loader.setMeshoptDecoder(MeshoptDecoder),
     (event) => {
       if (event.total) report((90 * event.loaded) / event.total);
@@ -38,7 +40,7 @@ function Farm({ ready, report }) {
   );
 }
 
-export default function FarmTile3D({ t, ready, report }) {
+export default function FarmTile3D({ t, ready, report, attempt }) {
   const progress = useProgress((s) => s.progress);
   useEffect(() => {
     report((current) => Math.max(current, Math.min(96, progress * 0.96)));
@@ -70,7 +72,7 @@ export default function FarmTile3D({ t, ready, report }) {
         <hemisphereLight intensity={1.65} groundColor="#ffeecc" />
         <directionalLight position={[-3, 5, 3]} intensity={2.1} />
         <Suspense fallback={null}>
-          <Farm ready={ready} report={report} />
+          <Farm ready={ready} report={report} attempt={attempt} />
         </Suspense>
       </Canvas>
     </div>
