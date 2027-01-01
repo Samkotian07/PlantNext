@@ -1,5 +1,15 @@
 import { useState } from "react";
-import { ArrowRight, Map, Menu, X, Mouse, ChevronDown } from "lucide-react";
+import {
+  ArrowRight,
+  Map,
+  Sprout,
+  Cpu,
+  Handshake,
+  Menu,
+  X,
+  Mouse,
+  ChevronDown,
+} from "lucide-react";
 import logo from "./assets/PlantNext Agricultural Tech Logo.png";
 import { translations } from "./translations";
 import ContactSection from "./ContactSection";
@@ -7,8 +17,8 @@ import "@fontsource-variable/manrope";
 import "./index.css";
 
 import FarmStage from "./FarmStage";
-import { Traction, Platform, Intelligence } from "./Platform";
-const ids = ["traction", "platform", "intelligence", "contact"];
+import { Traction, Platform, Mission, Ecosystem, Commitment } from "./Platform";
+const ids = ["mission", "platform", "ecosystem", "contact"];
 const Logo = () => (
   <a href="#home">
     <img className="logo" src={logo} alt="PlantNext" />
@@ -92,7 +102,20 @@ function Hero({ t, requestDeck }) {
               </span>
             ))}
           </h1>
-          <p>{t.intro}</p>
+          <ul className="pillars">
+            {t.pillars.map(([heading, body], i) => {
+              const Icon = [Sprout, Cpu, Handshake][i];
+              return (
+                <li key={i}>
+                  <Icon aria-hidden="true" />
+                  <div>
+                    <strong>{heading}</strong>
+                    <p>{body}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
           <div className="actions flex flex-wrap gap-3">
             <a className="btn primary" href="#contact" onClick={requestDeck}>
               {t.deck}
@@ -106,7 +129,7 @@ function Hero({ t, requestDeck }) {
         </div>
         <FarmStage t={t} />
       </div>
-      <a className="scroll" href="#traction" aria-label={t.nav[0]}>
+      <a className="scroll" href="#mission" aria-label={t.nav[0]}>
         <Mouse size={23} />
         <ChevronDown size={15} />
       </a>
@@ -118,7 +141,7 @@ function Footer() {
   return (
     <footer className="wrap flex items-center justify-between flex-wrap gap-4">
       <Logo />
-      <a href="mailto:hello@plantnext.in">hello@plantnext.in</a>© 2026 PlantNext
+      <a href="mailto:hello@plantnext.in">hello@plantnext.in</a>© 2027 PlantNext
     </footer>
   );
 }
@@ -140,9 +163,11 @@ export default function App() {
       />
       <main>
         <Hero requestDeck={requestDeck} t={t} />
-        <Traction t={t} />
+        <Mission t={t} />
         <Platform t={t} />
-        <Intelligence t={t} />
+        <Ecosystem t={t} />
+        <Traction t={t} />
+        <Commitment t={t} />
         <ContactSection role={role} setRole={setRole} t={t} />
       </main>
       <Footer />

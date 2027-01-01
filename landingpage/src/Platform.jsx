@@ -1,19 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  BadgeCheck,
-  ScanLine,
-  Wallet,
-  Apple,
-  UserCheck,
-  Users,
+  Handshake,
+  Package,
   Tractor,
-  Drone,
+  Sprout,
+  MessagesSquare,
+  BrainCircuit,
+  Users,
+  Store,
   Truck,
-  ChartNoAxesCombined,
-  LandPlot,
-  ScanEye,
-  Leaf,
-  Scan,
+  Wrench,
 } from "lucide-react";
 
 const totals = [2000, 1500, 500, 200];
@@ -41,7 +37,8 @@ export function Traction({ t }) {
     };
   }, []);
   return (
-    <section id="traction" ref={target} aria-label={t.nav[0]}>
+    <section id="traction" ref={target} aria-labelledby="targets">
+      <h2 id="targets">{t.targets}</h2>
       <div className="wrap grid grid-cols-2 md:grid-cols-4 gap-y-6">
         {totals.map((n, i) => (
           <div key={n}>
@@ -56,86 +53,87 @@ export function Traction({ t }) {
     </section>
   );
 }
-function Items({ icons, labels }) {
-  return labels.map((label, i) => {
-    const Icon = icons[i];
-    return (
-      <li key={i}>
-        <Icon />
-        {label}
-      </li>
-    );
-  });
-}
-export function Platform({ t }) {
+
+export function Mission({ t }) {
   return (
-    <section className="wrap blocksection" id="platform">
-      <small>{t.nav[1]}</small>
-      <h2>{t.market}</h2>
-      <p>{t.source}</p>
-      <ul className="benefits">
-        <Items icons={[BadgeCheck, ScanLine, Wallet]} labels={t.features} />
-      </ul>
-      <h3>{t.connect}</h3>
-      <ul className="services">
-        <Items
-          icons={[
-            Apple,
-            UserCheck,
-            Users,
-            Tractor,
-            Drone,
-            Truck,
-            ChartNoAxesCombined,
-            LandPlot,
-            ScanEye,
-          ]}
-          labels={t.services}
-        />
-      </ul>
+    <section className="wrap blocksection narrative" id="mission">
+      <div>
+        <small>{t.nav[0]}</small>
+        <h2>{t.mission}</h2>
+      </div>
+      <div>
+        {t.story.map((paragraph, i) => (
+          <p key={i}>{paragraph}</p>
+        ))}
+      </div>
     </section>
   );
 }
-function Preview({ t, scan }) {
+const solutionIcons = [
+  Handshake,
+  Package,
+  Tractor,
+  Sprout,
+  MessagesSquare,
+  BrainCircuit,
+];
+const stakeholderIcons = [Users, Store, Truck, Wrench];
+export function Platform({ t }) {
   return (
-    <div className="preview">
-      <div className="flex justify-between flex-wrap gap-2 mb-4">
-        <b>{scan ? t.scan : t.chart}</b>
-        <span>{t.preview}</span>
-      </div>
-      {scan ? (
-        <div className="leaf">
-          <Scan />
-          <Leaf />
-          <i />
+    <section id="platform">
+      <div className="wrap blocksection">
+        <small>{t.nav[1]}</small>
+        <h2>{t.platform}</h2>
+        <div className="cards">
+          {t.solutions.map(([heading, body], i) => {
+            const Icon = solutionIcons[i];
+            const label =
+              i === 0 ? t.priority : i === 5 ? t.differentiator : null;
+            return (
+              <article key={i}>
+                <div className="flex items-center gap-3">
+                  <Icon aria-hidden="true" />
+                  {label && <span>{label}</span>}
+                </div>
+                <h3>
+                  0{i + 1}. {heading}
+                </h3>
+                <p>{body}</p>
+              </article>
+            );
+          })}
         </div>
-      ) : (
-        t.costs.map((label, i) => (
-          <div className="cost" key={i}>
-            {label}
-            <div>
-              <i style={{ width: ["73%", "52%", "29%"][i] }} />
-            </div>
-          </div>
-        ))
-      )}
-    </div>
+      </div>
+    </section>
   );
 }
-export function Intelligence({ t }) {
+export function Ecosystem({ t }) {
   return (
-    <section id="intelligence" className="wrap blocksection">
+    <section className="wrap blocksection" id="ecosystem">
       <small>{t.nav[2]}</small>
-      <h2>{t.intelligence}</h2>
+      <h2>{t.ecosystem}</h2>
+      <p>{t.ecosystemIntro}</p>
       <div className="cards">
-        {t.advice.map(([title, body], i) => (
-          <article key={i}>
-            <Preview t={t} scan={i === 1} />
-            <h3>{title}</h3>
-            <p>{body}</p>
-          </article>
-        ))}
+        {t.stakeholders.map(([heading, body], i) => {
+          const Icon = stakeholderIcons[i];
+          return (
+            <article key={i}>
+              <Icon aria-hidden="true" />
+              <h3>{heading}</h3>
+              <p>{body}</p>
+            </article>
+          );
+        })}
       </div>
+    </section>
+  );
+}
+export function Commitment({ t }) {
+  return (
+    <section className="wrap blocksection commitment">
+      <h2>{t.commitment}</h2>
+      <p>{t.pledge}</p>
+      <strong>{t.tagline}</strong>
     </section>
   );
 }

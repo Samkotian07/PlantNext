@@ -7,7 +7,7 @@ export default function ContactSection({ t, role, setRole }) {
   async function submit(e) {
     e.preventDefault();
     const data = Object.fromEntries(new FormData(e.currentTarget));
-    data.role = ["investor", "trader", "grower"][role];
+    data.role = ["investor", "partner", "stakeholder"][role];
     data.contact = data.contact.trim();
     if (!data.contact.includes("@"))
       data.contact = data.contact.replace(/[ ()-]/g, "");

@@ -27,7 +27,9 @@ export function attachContact(server) {
         ) ||
         typeof notes !== "string" ||
         notes.length > 1500 ||
-        !["investor", "trader", "grower"].includes(role) ||
+        !["investor", "partner", "stakeholder", "trader", "grower"].includes(
+          role,
+        ) ||
         !/^(?:[^\s@]+@[^\s@]+\.[^\s@]+|\+?\d{8,15})$/.test(contact)
       )
         return end(400);
